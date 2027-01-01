@@ -52,9 +52,13 @@ A CNAME cannot be used on the root of a domain next to other records, so the roo
 
 | File | What it does |
 |---|---|
-| `index.html` | The page and its text |
+| `index.html` | Home |
+| `about.html` | My journey and skills |
+| `work.html` | My projects |
 | `style.css` | Colours, layout and mobile view |
 | `app.js` | The year buttons and what the avatar says |
+| `about.js` | Makes the head look at the cursor and blink, and opens the journey around it |
+| `slide.js` | Picks the direction when one page slides to the next |
 | `assets/` | Images, icon and font |
 | `.github/workflows/` | The deployment steps |
 
