@@ -31,27 +31,30 @@ pre{margin:0;height:100%;background:#0d2b5c;color:#e8f0ff;padding:22px;font:14px
 footer{padding:clamp(40px,7vw,90px) 20px;text-align:center}footer h2{margin-bottom:12px}footer p{margin-bottom:26px}footer a{display:inline-block;margin:4px}footer .l{background:#fff;border-radius:10px;padding:13px 18px}
 @media(max-width:860px){.i{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;padding:0 10px 28px}.i a{position:static;width:auto}.w{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}body{padding:10px}nav{width:100%;justify-content:space-between}nav b{padding:0 8px}nav a{padding:10px 8px}.st{margin:0;flex:1}.y{flex-wrap:nowrap;width:100%}.y button{padding:0 4px;flex:1}}
-/* About page: the avatar stays in the middle while the journey scrolls past it */
+/* About page: the head stays in the middle, and about.js pushes each line out to its side as it passes */
 .long{background-attachment:fixed}.long h2{text-align:center;font-size:19px;letter-spacing:0;color:#3d5a8a;margin-bottom:28px}
-.flow{--f:clamp(112px,20vw,230px);--t:clamp(20px,10vh,110px);padding-bottom:90px}
-.face{display:block;width:var(--f);height:auto;margin:var(--t) auto 0;position:relative;z-index:2}
-.hello{min-height:calc(88vh - var(--f) - 190px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:40px;padding:36px 20px 0;text-align:center}
+.flow{--f:clamp(128px,15vw,184px);--t:clamp(20px,10vh,110px);--n:calc(86px + var(--t));--c:calc(50vh - var(--f)/2);padding-bottom:calc(var(--f) + 70px)}
+.face{width:var(--f);height:var(--f);margin:var(--t) auto 0;position:relative;z-index:2}
+.face img,.face canvas{display:block;width:100%;height:100%}.face canvas{position:absolute;inset:0}.face.on img{visibility:hidden}
+.hello{min-height:calc(88vh - var(--f) - 190px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:40px;padding:30px 20px 0;text-align:center}
 .hello h1{font-size:clamp(25px,3.5vw,42px);font-weight:400;line-height:1.14;letter-spacing:-.03em;max-width:21em}
-#journey{padding-top:230px}
-.path{display:grid;gap:34px;max-width:1000px;margin:auto;padding:0 16px}
-.path li{width:calc(50% - var(--f)/2 - 14px)}.path li:nth-child(odd){text-align:right}.path li:nth-child(even){margin-left:auto}
+#journey{padding-top:250px}
+.path{display:grid;gap:26px}[data-flow]{translate:var(--push,0) 0}
+.path li{width:calc(50% - 22px);text-align:right}.path li:nth-child(even){margin-left:auto;text-align:left}
 .path b{font-size:clamp(17px,2vw,23px);font-weight:500;line-height:1.2}.path span{display:inline-block;color:#2c4f8c}.path small{display:block;font-size:clamp(15px,1.5vw,18px);color:#4a5d7c;margin-top:3px}
-#skills{padding:30px 16px 20px;max-width:1040px;margin:auto}
-.dock{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 8px;background:#ffffff8c;border-radius:22px;padding:20px 12px;margin-bottom:44px}
-.dock li{width:86px;text-align:center;font-size:14px;line-height:1.2}
-.dock span{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;margin:0 auto 8px;color:#fff;transition:transform .2s}.dock li:hover span{transform:translateY(-6px)}
-.dock svg{width:32px;height:32px}.dock i{font-style:normal;font-weight:600;font-size:21px}.long .sk li{background:#ffffffa6}
+#skills{padding-top:230px}
+.dock{display:flex;justify-content:center}.dock ul{display:flex;gap:4px;background:#ffffff8c;padding:18px 8px}
+.dock ul:first-child{border-radius:22px 0 0 22px;padding-left:16px}.dock ul:last-child{border-radius:0 22px 22px 0;padding-right:16px}
+.dock li{width:clamp(68px,6.6vw,84px);text-align:center;font-size:14px;line-height:1.2}
+.dock li span{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;margin:0 auto 8px;color:#fff;transition:transform .2s}.dock li:hover span{transform:translateY(-6px)}
+.dock svg{width:32px;height:32px}.dock i{font-style:normal;font-weight:600;font-size:21px}
+.more{max-width:1000px;margin:auto;padding:0 20px 20px}.long .sk li{background:#ffffffa6}
 @supports(animation-timeline:scroll()){
-.face{position:sticky;top:calc(var(--t) + 83px)}
-.hello{animation:away linear both;animation-timeline:scroll();animation-range:30px 230px}
-#journey h2{animation:away linear both;animation-timeline:view();animation-range:cover 32% cover 46%}
+.face{position:sticky;top:var(--c);animation:settle linear both;animation-timeline:scroll();animation-range:60px 420px}
+.hello{animation:away linear both;animation-timeline:scroll();animation-range:10px 110px}
+.flow h2{animation:away linear both;animation-timeline:view();animation-range:cover 24% cover 36%}
 .path li{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
-@keyframes away{to{opacity:0;visibility:hidden}}@keyframes arrive{from{opacity:0;transform:translateY(40px)}}
+@keyframes settle{from{translate:0 calc(var(--n) - var(--c))}}@keyframes away{to{opacity:0;visibility:hidden}}@keyframes arrive{from{opacity:0;transform:translateY(40px)}}
 /* Pages slide sideways when you move between them. slide.js adds "back" when you go left. */
 @view-transition{navigation:auto}
 header{view-transition-name:menu}#c,.face{view-transition-name:avatar}
@@ -59,6 +62,14 @@ header{view-transition-name:menu}#c,.face{view-transition-name:avatar}
 ::view-transition-group(menu){z-index:2}
 ::view-transition-old(root){animation:go-left .55s cubic-bezier(.65,0,.25,1) both}::view-transition-new(root){animation:from-right .55s cubic-bezier(.65,0,.25,1) both}
 html:active-view-transition-type(back)::view-transition-old(root){animation-name:go-right}html:active-view-transition-type(back)::view-transition-new(root){animation-name:from-left}
+/* Home shows head and shoulders, About only the head: these sizes keep the two faces on top of each other. */
+::view-transition-image-pair(avatar){overflow:visible}::view-transition-old(avatar),::view-transition-new(avatar){height:auto;animation-duration:.55s;animation-timing-function:cubic-bezier(.65,0,.25,1)}
+::view-transition-old(avatar){animation-name:body-out}::view-transition-new(avatar){animation-name:head-in}
+html:active-view-transition-type(back)::view-transition-old(avatar){animation-name:head-in;animation-direction:reverse}html:active-view-transition-type(back)::view-transition-new(avatar){animation-name:body-out;animation-direction:reverse}
+html::view-transition-old(avatar):only-child,html::view-transition-new(avatar):only-child{animation-name:away;animation-duration:.25s}html::view-transition-new(avatar):only-child{animation-direction:reverse}
+@keyframes body-out{from{width:100%;left:0;top:0}to{width:171.8%;left:-37.5%;top:.9%;opacity:0}}@keyframes head-in{from{width:58.2%;left:21.8%;top:-.5%;opacity:0}to{width:100%;left:0;top:0}}
 @keyframes go-left{to{transform:translateX(-100%)}}@keyframes from-right{from{transform:translateX(100%)}}@keyframes go-right{to{transform:translateX(100%)}}@keyframes from-left{from{transform:translateX(-100%)}}
-@media(max-width:560px){header{position:static}.face{top:90px}.path li{width:calc(50% - var(--f)/2 - 4px)}.path{padding:0;gap:30px}.dock li{width:78px}}
+@media(max-width:560px){header{position:static}.flow{--f:118px;--n:calc(125px + var(--t))}}
+/* Small screens: two columns of icons, one on each side */
+@media(max-width:900px){.path li{width:calc(50% - var(--f)/2 - 6px);margin-left:calc(var(--f)/2)}.path li:nth-child(even){margin-right:calc(var(--f)/2)}.dock ul{flex-direction:column;gap:14px;background:none;padding:0 6px!important}.dock li{width:92px}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
