@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work | Nikhil Paul</title>
+<meta name="description" content="Projects by Nikhil Paul: an Azure and Microsoft 365 home lab, this website, Osho Radio and a PowerShell script.">
+<meta property="og:title" content="Work | Nikhil Paul">
+<meta property="og:description" content="Projects by Nikhil Paul: an Azure and Microsoft 365 home lab, this website, Osho Radio and a PowerShell script.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#a9c6f2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="slide.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my projects</a>
+<header><nav><b>np</b><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html" aria-current="page">Work</a></nav><span class="st">Open to work</span><a class="k" href="https://www.linkedin.com/in/nikhil-paul-584aa93b5/">Contact me</a></header>
+<main>
+<section class="b" id="work"><h1>Things I’ve built</h1><div class="w">
+<article id="lab"><div class="p"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" font-family="Inter Tight,sans-serif" font-size="15" text-anchor="middle"><path fill="#1e62e0" d="M0 0h400v250H0z"/><path d="M200 72v44M200 116H110v34M200 116h90v34" stroke="#a9c6f2" stroke-width="3" fill="none"/><g fill="#fff"><rect x="125" y="30" width="150" height="46" rx="10"/><rect x="40" y="150" width="140" height="62" rx="10"/><rect x="220" y="150" width="140" height="62" rx="10"/></g><g fill="#0b0f18"><text x="200" y="58">Azure network</text><text x="110" y="177">DC01</text><text x="290" y="177">CLIENT01</text></g><g fill="#4c5563" font-size="13"><text x="110" y="197">Domain and DNS</text><text x="290" y="197">Employee PC</text></g></svg></div><h3>IT support home lab</h3><p>A small company in Azure and Microsoft 365: Active Directory, Group Policy, Entra ID, Intune and practice tickets in Jira.</p><details><summary>What broke and how I fixed it</summary><ul><li><b>VM creation failed, quota exceeded</b>That VM family had a quota of 0 in UK South. I switched to a family with quota available.</li><li><b>No DNS on the new server</b>The Active Directory role was installed, but the server was not promoted yet. I promoted it to a domain controller.</li><li><b>Laptop showed Not compliant</b>Disk encryption was off. I sent a BitLocker policy from Intune and checked that the recovery key was saved.</li></ul></details></article>
+<article id="site"><div class="p"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" font-family="Inter Tight,sans-serif" font-size="15" text-anchor="middle"><path fill="#1e62e0" d="M0 0h400v250H0z"/><path d="M180 72h40M295 104v42M220 178h-40" stroke="#a9c6f2" stroke-width="3" fill="none"/><g fill="#fff"><rect x="30" y="40" width="150" height="64" rx="10"/><rect x="220" y="40" width="150" height="64" rx="10"/><rect x="220" y="146" width="150" height="64" rx="10"/><rect x="30" y="146" width="150" height="64" rx="10"/></g><g fill="#0b0f18"><text x="105" y="68">Branch</text><text x="295" y="68">Pull request</text><text x="295" y="174">Merge</text><text x="105" y="174">nickit.art</text></g><g fill="#4c5563" font-size="13"><text x="105" y="88">Make a change</text><text x="295" y="88">Preview and review</text><text x="295" y="194">Into main</text><text x="105" y="194">Live on Azure</text></g></svg></div><h3>This website</h3><p>Hosted on Azure Static Web Apps with my own domain. Every change goes through a pull request, and GitHub Actions puts it live.</p><details><summary>What broke and how I fixed it</summary><ul><li><b>Lines deleted by mistake</b>Two lines that load the font and styles were removed. A check before the commit caught it, and I restored the file with git restore.</li><li><b>A broken link passed the check</b>In a practice review, my LinkedIn address was missing one character. The automated check was green, but I found it by reading the changes.</li></ul></details><a href="https://github.com/NikhilPaul06/Nikhil-Portfolio">See the code on GitHub</a></article>
+<article id="osho"><div class="p"><img src="assets/osho-radio.webp" width="960" height="561" loading="lazy" alt="Osho Radio website with a sunset scene"></div><h3>Osho Radio</h3><p>Terraform builds the server in Azure. Every push to GitHub is tested by Jenkins, packed with Docker and deployed.</p><details><summary>What broke and how I fixed it</summary><ul><li><b>SkuNotAvailable</b>The region had no capacity for that VM size, which is different from a quota limit. I learned to check both before choosing.</li><li><b>Some videos would not play</b>Some YouTube channels block embedding, so the player falls back to an “open on YouTube” button.</li></ul></details><a href="https://github.com/NikhilPaul06/osho">See the code on GitHub</a></article>
+<article id="ps"><div class="p"><pre>PS&gt; .\new-users.ps1
+
+Reading starters from CSV
+<i>5 skipped</i>, already exist
+<i>1 created</i>, new starter</pre></div><h3>New starter accounts</h3><p>Creates Active Directory users from a list, and is safe to run again. Each person gets a temporary password to change at first login.</p><details><summary>What broke and how I fixed it</summary><ul><li><b>Running it twice</b>I added a check that skips accounts that already exist, so a second run does no harm.</li><li><b>Passwords in scripts</b>The script asks for the temporary password when it runs, so none is saved in the file.</li></ul></details></article></div></section>
+</main>
+<footer id="contact" class="sky"><h2>Let’s work together</h2><p>IT support or junior cloud, anywhere in the UK.</p><a class="k" href="https://www.linkedin.com/in/nikhil-paul-584aa93b5/">Message me on LinkedIn</a><a class="l" href="https://github.com/NikhilPaul06">See my GitHub</a></footer>
+</body>
+</html>
