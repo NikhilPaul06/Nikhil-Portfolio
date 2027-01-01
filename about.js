@@ -33,17 +33,17 @@ void eye(inout vec2 p, vec2 c) {
   if (open <= 0. || d.y < -66. || d.y > 50.) return;
   float top = -21. * open, low = 20. * open + 3., lid = mix(top, low, blink);
   if (blink > .01 && d.y < lid) { p.y = c.y - 66. + (d.y + 66.) * (top + 66.) / (lid + 66.); return; }
-  float near = (1. - smoothstep(.3, 1., abs(d.x) / 80.)) * (1. - smoothstep(.55, 1.1, abs(d.y) / 24.));
-  p -= gaze * vec2(26., 6.) * near;
+  float near = (1. - smoothstep(.36, 1., abs(d.x) / 82.)) * (1. - smoothstep(.75, 1.25, abs(d.y) / 24.));
+  p -= gaze * vec2(19., 4.) * near;
 }
 void main() {
   vec2 p = at * 1320.;
   vec2 d = (p - vec2(690., 690.)) / vec2(600., 660.);
-  p -= turn * vec2(88., 62.) * (max(0., 1. - dot(d, d)) - .3 * step(dot(d, d), 9.));
-  p.y += 26. * brows * (bump(p, vec2(530., 580.), vec2(150., 60.)) + bump(p, vec2(890., 588.), vec2(150., 60.)));
+  p -= turn * vec2(20., 14.) * max(0., 1. - dot(d, d));   // a hint of depth, too small to stretch the face
+  p.y += 13. * brows * (bump(p, vec2(530., 580.), vec2(150., 60.)) + bump(p, vec2(890., 588.), vec2(150., 60.)));
   float l = bump(p, vec2(575., 985.), vec2(95., 80.)), r = bump(p, vec2(860., 985.), vec2(95., 80.));
-  p += smile * vec2(24. * (l - r), 34. * (l + r) - 10. * bump(p, vec2(715., 990.), vec2(70., 60.)));
-  float wide = .22 + .3 * brows;
+  p += smile * vec2(9. * (l - r), 20. * (l + r));
+  float wide = .16 * brows;
   vec2 a = vec2(547., 677.), b = vec2(862., 689.);
   p.y -= wide * ((p.y - a.y) * bump(p, a, vec2(95., 42.)) + (p.y - b.y) * bump(p, b, vec2(95., 42.)));
   eye(p, a); eye(p, b);
@@ -96,13 +96,13 @@ function startHead() {
     const ease = (key, to, rate) => { now[key] += (to - now[key]) * rate; };
     ease('gx', x, 0.22); ease('gy', y, 0.22); ease('x', x, 0.09); ease('y', y, 0.09);
     ease('smile', hover ? 1 : Math.min(0.5, Math.abs(speed) / 20), 0.12);
-    ease('brows', time < surprise ? 1 : hover ? 0.35 : Math.max(0, -now.gy) * 0.5, 0.2);
+    ease('brows', time < surprise ? 1 : 0, 0.2);
     if (time > nextBlink + 260) nextBlink = time + 1800 + Math.random() * 3200;
     const blink = time > nextBlink ? Math.sin(Math.PI * Math.min(1, (time - nextBlink) / 240)) : 0;
     set('turn', now.x, now.y); set('gaze', now.gx, now.gy);
     set('blink', blink); set('smile', now.smile); set('brows', now.brows);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    canvas.style.transform = `translate(${now.x * 5}px, ${now.y * 4}px) rotate(${now.x * 4}deg)`;
+    canvas.style.transform = `perspective(700px) translate(${now.x * 9}px, ${now.y * 6}px) rotateY(${now.x * 13}deg) rotateX(${now.y * -9}deg) rotate(${now.x * 2.5}deg)`;
     face.classList.add('on');
   };
 }
