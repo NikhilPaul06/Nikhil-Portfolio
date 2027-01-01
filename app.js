@@ -7,7 +7,7 @@ const steps = [
   { year: '2023', image: jacket, say: 'Next, please!', text: 'In 2023 I moved to a Nisa Local shop in Bristol, serving customers and managing the shop.' },
   { year: '2024', image: jacket, say: 'Back on site!', text: 'In 2024 I went back to construction with Hays, and started studying Azure alongside.' },
   { year: '2025', image: jacket, say: 'Passed first time!', text: 'In September 2025 I passed the Azure Administrator exam, AZ-104, on my first attempt.' },
-  { year: 'Now', image: jacket, say: 'Welcome!', text: 'Hello, I’m Nikhil Paul. I work in construction and I’m building my way into cloud and IT support.' },
+  { year: 'Now', image: jacket, say: 'Hi, I am Nick', text: 'Hello, I’m Nikhil Paul. I work in construction and I’m building my way into cloud and IT support.' },
 ];
 
 const avatar = document.getElementById('c');
